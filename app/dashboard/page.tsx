@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import {
   ArrowRight, Atom, BookOpen, BrainCircuit, Check, ChevronDown,
   CircleHelp, FlaskConical, GraduationCap, Languages, Menu, Play,
@@ -14,16 +15,19 @@ const lessons = [
     id: 1, subject: "maths", className: "CLASS 8 · MATHEMATICS",
     title: "Understanding Algebra", description: "Discover how letters can represent numbers.",
     icon: "x", tone: "lavender", duration: "12 min", progress: 72,
+    href: "/mathematics", actionLabel: "Browse Mathematics",
   },
   {
     id: 2, subject: "science", className: "CLASS 8 · SCIENCE",
     title: "Force & Pressure", description: "Explore how forces change the world around us.",
     icon: "atom", tone: "mint", duration: "15 min", progress: 35,
+    href: "/#visual-learning", actionLabel: "Explore visual learning",
   },
   {
     id: 3, subject: "maths", className: "CLASS 8 · MATHEMATICS",
     title: "Area of Plane Figures", description: "Understand area with shapes you can explore.",
     icon: "shape", tone: "peach", duration: "10 min", progress: 0,
+    href: "/mathematics/basic-geometry", actionLabel: "Explore geometry",
   },
 ];
 
@@ -34,7 +38,7 @@ export default function Home() {
   const [language, setLanguage] = useState("English");
   const [languageOpen, setLanguageOpen] = useState(false);
   const [mobileMenu, setMobileMenu] = useState(false);
-  const [activeLesson, setActiveLesson] = useState<string | null>(null);
+  const [activeNotice, setActiveNotice] = useState<{ message: string; href: string; actionLabel: string } | null>(null);
   const [activeNav, setActiveNav] = useState("Overview");
   const [dialogClosing, setDialogClosing] = useState(false);
   const dialogCloseTimer = useRef<number | null>(null);
@@ -92,13 +96,13 @@ export default function Home() {
     }
   }, []);
 
-  const openNotice = (message: string) => {
+  const openNotice = (message: string, href: string, actionLabel: string) => {
     if (dialogCloseTimer.current !== null) {
       window.clearTimeout(dialogCloseTimer.current);
       dialogCloseTimer.current = null;
     }
     setDialogClosing(false);
-    setActiveLesson(message);
+    setActiveNotice({ message, href, actionLabel });
   };
 
   const closeNotice = () => {
@@ -106,7 +110,7 @@ export default function Home() {
 
     setDialogClosing(true);
     dialogCloseTimer.current = window.setTimeout(() => {
-      setActiveLesson(null);
+      setActiveNotice(null);
       setDialogClosing(false);
       dialogCloseTimer.current = null;
     }, 170);
@@ -116,7 +120,11 @@ export default function Home() {
     setActiveNav(name);
     setMobileMenu(false);
     if (name === "AI Teacher") {
-      openNotice("Your AI classroom is coming in the next build milestone.");
+      openNotice(
+        "The AI Teacher is still in development. Explore our visual learning examples in the meantime.",
+        "/#visual-learning",
+        "Explore visual learning",
+      );
     } else if (name === "Explore") {
       document.getElementById("learning-path")?.scrollIntoView({ behavior: "smooth" });
     } else if (name === "My progress") {
@@ -129,10 +137,10 @@ export default function Home() {
   return (
     <main className="app-shell">
       <aside className={`sidebar ${mobileMenu ? "sidebar-open" : ""}`}>
-        <a className="brand" href="#" onClick={() => navigate("Overview")}>
+        <Link className="brand" href="/" aria-label="Learn Beyond Books home">
           <span className="brand-mark"><BrainCircuit size={23} strokeWidth={2.2} /></span>
           <span className="brand-name">learn beyond<span>books.</span></span>
-        </a>
+        </Link>
         <div className="sidebar-label">LEARNING SPACE</div>
         <nav className="side-nav" aria-label="Main navigation">
           {[
@@ -143,7 +151,7 @@ export default function Home() {
           ].map((item) => (
             <button key={item.name} className={`nav-link ${activeNav === item.name ? "active" : ""}`} onClick={() => navigate(item.name)}>
               {item.icon}<span>{item.name}</span>
-              {item.name === "AI Teacher" && <span className="nav-new">NEW</span>}
+              {item.name === "AI Teacher" && <span className="nav-new">SOON</span>}
             </button>
           ))}
         </nav>
@@ -152,7 +160,11 @@ export default function Home() {
             <div className="help-icon"><CircleHelp size={18} /></div>
             <strong>Need a little help?</strong>
             <p>Your learning journey is easier when you ask questions.</p>
-            <button onClick={() => openNotice("Help centre: support and guidance will be added soon.")}>Visit help centre <ArrowRight size={14} /></button>
+            <button type="button" onClick={() => openNotice(
+              "Our dedicated help centre is not available yet. Learn how the platform makes concepts visible.",
+              "/#why-us",
+              "About the platform",
+            )}>Visit help centre <ArrowRight size={14} /></button>
           </div>
           <div className="profile-mini">
             <div className="avatar">S</div>
@@ -174,7 +186,18 @@ export default function Home() {
                 <Languages size={17} /><span>{language}</span><ChevronDown size={14} />
               </button>
               <div id="language-menu" className={`language-menu${languageOpen ? " language-menu-open" : ""}`} aria-hidden={!languageOpen}>
-                {languages.map((item) => <button key={item} onClick={() => { setLanguage(item); setLanguageOpen(false); }}>{item}{language === item && <Check size={14} />}</button>)}
+                {languages.map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    disabled={item !== "English"}
+                    aria-label={item === "English" ? "English, current language" : `${item}, translation coming soon`}
+                    onClick={() => { setLanguage(item); setLanguageOpen(false); }}
+                  >
+                    {item}
+                    {language === item ? <Check size={14} /> : <small className="language-soon">SOON</small>}
+                  </button>
+                ))}
               </div>
             </div>
             <div className="top-avatar">S</div>
@@ -195,8 +218,12 @@ export default function Home() {
             <div className="hero-copy">
               <div className="hero-kicker"><Sparkles size={14} /> MEET YOUR LEARNING COMPANION</div>
               <h2>Curiosity has a<br /><em>new classroom.</em></h2>
-              <p>Ask questions, explore ideas and understand difficult topics with a visual AI learning companion.</p>
-              <button className="primary-button" onClick={() => openNotice("Your AI classroom is coming in the next build milestone.")}>Explore AI Teacher <ArrowRight size={17} /></button>
+              <p>The AI learning companion is in development. Explore visual examples and guided explanations while it takes shape.</p>
+              <button className="primary-button" type="button" onClick={() => openNotice(
+                "The AI Teacher is still in development. Explore our visual learning examples in the meantime.",
+                "/#visual-learning",
+                "Explore visual learning",
+              )}>Explore visual learning <ArrowRight size={17} /></button>
               <div className="hero-footnote"><span className="tiny-stars">✦ ✦ ✦</span> Learn at your own pace, one idea at a time.</div>
             </div>
             <div className="hero-art" aria-label="Illustration of a learning planet and orbiting science symbols">
@@ -237,7 +264,7 @@ export default function Home() {
                     <p>{lesson.description}</p>
                     <div className="lesson-progress-row"><span>{lesson.progress ? "Your progress" : "Ready to begin"}</span><strong>{lesson.progress ? `${lesson.progress}%` : "New lesson"}</strong></div>
                     <div className="progress-track"><span style={{ width: `${lesson.progress}%` }} /></div>
-                    <button className="lesson-button" onClick={() => openNotice(`${lesson.title} — lesson content will be connected in the next milestone.`)}>{lesson.progress ? "Continue learning" : "Start learning"} <ArrowRight size={15} /></button>
+                    <Link className="lesson-button" href={lesson.href}>{lesson.actionLabel} <ArrowRight size={15} /></Link>
                   </div>
                 </article>
               ))}
@@ -247,20 +274,24 @@ export default function Home() {
           <section className="bottom-banner dashboard-reveal">
             <div className="banner-icon"><FlaskConical size={23} /></div>
             <div><strong>Learning is better when you experiment.</strong><p>Our interactive Maths and Science labs are taking shape.</p></div>
-            <button onClick={() => openNotice("Interactive labs are planned for a future milestone.")}>Discover the labs <ArrowRight size={15} /></button>
+            <button type="button" onClick={() => openNotice(
+              "Interactive labs are in development. Try the Maths Tricks demonstration while they take shape.",
+              "/#maths-tricks",
+              "Visit Maths Tricks Lab",
+            )}>Discover the labs <ArrowRight size={15} /></button>
           </section>
 
-          <footer className="footer"><a className="footer-brand" href="#">learn beyond<span>books.</span></a><span>Made for curious minds. © 2026 Learn Beyond Books.</span><span>Learn visually. Understand deeply.</span></footer>
+          <footer className="footer"><Link className="footer-brand" href="/">learn beyond<span>books.</span></Link><span>Made for curious minds. © 2026 Learn Beyond Books.</span><span>Learn visually. Understand deeply.</span></footer>
         </div>
       </section>
 
-      {activeLesson && <div className={`modal-backdrop${dialogClosing ? " is-closing" : ""}`} role="presentation" onClick={closeNotice}>
+      {activeNotice && <div className={`modal-backdrop${dialogClosing ? " is-closing" : ""}`} role="presentation" onClick={closeNotice}>
         <div className={`notice-modal${dialogClosing ? " is-closing" : ""}`} role="dialog" aria-modal="true" aria-labelledby="notice-title" onClick={(e) => e.stopPropagation()}>
           <button className="modal-close" aria-label="Close" onClick={closeNotice}><X size={19} /></button>
           <div className="modal-icon"><Star size={24} /></div>
           <h2 id="notice-title">A new discovery is coming!</h2>
-          <p>{activeLesson}</p>
-          <button className="primary-button modal-action" onClick={closeNotice}>Got it <Check size={16} /></button>
+          <p>{activeNotice.message}</p>
+          <Link className="primary-button modal-action" href={activeNotice.href}>{activeNotice.actionLabel} <ArrowRight size={16} /></Link>
         </div>
       </div>}
     </main>

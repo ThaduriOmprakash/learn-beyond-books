@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import {
   ArrowDown, ArrowRight, Atom, BookOpen, Check, Menu, Pencil, Play, Sparkles, X,
 } from "lucide-react";
@@ -17,10 +18,10 @@ function Reveal({
 
 function Brand() {
   return (
-    <a className="public-brand" href="#top" aria-label="Learn Beyond Books home">
+    <Link className="public-brand" href="/#top" aria-label="Learn Beyond Books home">
       <span className="brand-symbol" aria-hidden="true"><BookOpen size={19} strokeWidth={2.2} /></span>
       <span>learn beyond<span className="brand-second-line">books<span className="brand-period">.</span></span></span>
-    </a>
+    </Link>
   );
 }
 
@@ -44,11 +45,12 @@ function Header() {
           {menuOpen ? <X size={21} /> : <Menu size={21} />}
         </button>
         <nav id="public-navigation" className={`public-nav${menuOpen ? " nav-open" : ""}`} aria-label="Main navigation">
-          <a href="#visual-learning" onClick={closeMenu}>Explore learning</a>
-          <a href="#maths-tricks" onClick={closeMenu}>Maths tricks</a>
-          <a href="#store" onClick={closeMenu}>Digital store</a>
-          <a href="#why-us" onClick={closeMenu}>About</a>
-          <a className="nav-cta" href="#explore" onClick={closeMenu}>Start learning <ArrowRight size={15} /></a>
+          <Link href="/#visual-learning" onClick={closeMenu}>Explore learning</Link>
+          <Link href="/mathematics" onClick={closeMenu}>Mathematics</Link>
+          <Link href="/#maths-tricks" onClick={closeMenu}>Maths tricks</Link>
+          <Link href="/#store" onClick={closeMenu}>Digital store</Link>
+          <Link href="/#why-us" onClick={closeMenu}>About</Link>
+          <Link className="nav-cta" href="/mathematics" onClick={closeMenu}>Start learning <ArrowRight size={15} /></Link>
         </nav>
       </div>
     </header>
@@ -111,15 +113,16 @@ function Footer() {
         </div>
         <div className="footer-links">
           <span className="footer-label">FIND YOUR NEXT IDEA</span>
-          <a href="#visual-learning">Visual learning</a>
-          <a href="#maths-tricks">Maths Tricks Lab</a>
-          <a href="#store">Digital store</a>
+          <Link href="/#visual-learning">Visual learning</Link>
+          <Link href="/mathematics">Mathematics</Link>
+          <Link href="/#maths-tricks">Maths Tricks Lab</Link>
+          <Link href="/#store">Digital store</Link>
         </div>
         <div className="footer-links">
           <span className="footer-label">YOUR SPACE</span>
-          <a href="/dashboard">Student dashboard <ArrowRight size={13} /></a>
-          <a href="#why-us">About the platform</a>
-          <a href="#explore">Start exploring</a>
+          <Link href="/dashboard">Student dashboard <ArrowRight size={13} /></Link>
+          <Link href="/#why-us">About the platform</Link>
+          <Link href="/mathematics">Start exploring</Link>
         </div>
       </div>
       <div className="footer-bottom">
@@ -165,8 +168,8 @@ export default function Home() {
             <h1>Learning becomes clearer when you can <em>see it.</em></h1>
             <p className="hero-description">Explore mathematics and science through visual explanations, interactive experiences and practical learning resources.</p>
             <div className="hero-actions">
-              <a className="button-primary" href="#visual-learning">Explore learning <ArrowRight size={17} /></a>
-              <a className="button-text" href="#maths-tricks">Discover Maths Tricks <span className="circle-arrow"><ArrowDown size={15} /></span></a>
+              <Link className="button-primary" href="/#visual-learning">Explore learning <ArrowRight size={17} /></Link>
+              <Link className="button-text" href="/#maths-tricks">Discover Maths Tricks <span className="circle-arrow"><ArrowDown size={15} /></span></Link>
             </div>
             <div className="hero-footnote"><span className="footnote-line" />For curious learners in Classes 6–10</div>
           </div>
@@ -174,7 +177,7 @@ export default function Home() {
             <HeroIllustration />
           </Reveal>
         </div>
-        <a className="scroll-cue" href="#why-us"><span>SCROLL TO EXPLORE</span><ArrowDown size={14} /></a>
+        <Link className="scroll-cue" href="/#why-us"><span>SCROLL TO EXPLORE</span><ArrowDown size={14} /></Link>
       </section>
 
       <section className="why-section section-pad" id="why-us">
@@ -225,7 +228,7 @@ export default function Home() {
                 <span className="showcase-kicker"><span className="showcase-dot" /> MATHS, MADE VISIBLE</span>
                 <h3>See how shapes<br />share their space.</h3>
                 <p>A visual peek at geometry: compare a rectangle with the triangles inside it and see why the area formula makes sense.</p>
-                <a className="showcase-link" href="#maths-tricks">Explore the learning approach <ArrowRight size={15} /></a>
+                <Link className="showcase-link" href="/mathematics">Explore Mathematics <ArrowRight size={15} /></Link>
               </div>
               <div className="area-demo" role="img" aria-label="A rectangle of width w and height h split into two equal triangles, each with area one-half w times h, together totaling w times h">
                 <span className="demo-caption">SAME SPACE, TWO WAYS</span>
@@ -266,7 +269,7 @@ export default function Home() {
               <span><Check size={14} /> Squares, roots & percentages</span>
               <span><Check size={14} /> Mental maths challenges</span>
             </div>
-            <a className="button-dark" href="#explore">Explore the three pillars <ArrowRight size={16} /></a>
+            <Link className="button-dark" href="/#explore">Explore the three pillars <ArrowRight size={16} /></Link>
           </Reveal>
           <Reveal className="maths-board-wrap">
             <div className="maths-board">
@@ -329,17 +332,17 @@ export default function Home() {
             <Reveal className="pillar-card pillar-visual">
               <div className="pillar-number">01 / SEE IT</div>
               <div className="pillar-art visual-pillar-art"><span className="pillar-shape shape-a" /><span className="pillar-shape shape-b" /><span className="pillar-pencil">↗</span><span className="pillar-art-label">idea → aha!</span></div>
-              <h3>Visual learning</h3><p>Maths and science explanations that help make the abstract feel tangible.</p><a href="#visual-learning">Take a look <ArrowRight size={15} /></a>
+              <h3>Visual learning</h3><p>Maths and science explanations that help make the abstract feel tangible.</p><Link href="/#visual-learning">Take a look <ArrowRight size={15} /></Link>
             </Reveal>
             <Reveal className="pillar-card pillar-maths">
               <div className="pillar-number">02 / TRY IT</div>
               <div className="pillar-art maths-pillar-art"><span>48</span><i>×</i><span>52</span><b>= 2496</b><span className="pillar-squiggle">shortcuts, not shortcuts in thinking</span></div>
-              <h3>Maths Tricks Lab</h3><p>Handy strategies for multiplication, division and mental mathematics.</p><a href="#maths-tricks">Try a trick <ArrowRight size={15} /></a>
+              <h3>Maths Tricks Lab</h3><p>Handy strategies for multiplication, division and mental mathematics.</p><Link href="/#maths-tricks">Try a trick <ArrowRight size={15} /></Link>
             </Reveal>
             <Reveal className="pillar-card pillar-store">
               <div className="pillar-number">03 / KEEP IT</div>
               <div className="pillar-art store-pillar-art"><div className="pillar-book book-back" /><div className="pillar-book book-front"><span>IDEAS<br />TO KEEP</span><i>✳</i></div><span className="pillar-book-caption">a growing library</span></div>
-              <h3>Digital store</h3><p>Workbooks, eBooks and teaching resources, coming to a catalogue near you.</p><a href="#store">See the catalogue <ArrowRight size={15} /></a>
+              <h3>Digital store</h3><p>Workbooks, eBooks and teaching resources, coming to a catalogue near you.</p><Link href="/#store">See the catalogue <ArrowRight size={15} /></Link>
             </Reveal>
           </div>
         </div>
@@ -351,7 +354,7 @@ export default function Home() {
           <div className="eyebrow-tag"><span className="eyebrow-star">✳</span> YOUR CURIOSITY LOOKS GOOD ON YOU</div>
           <h2>Your next learning discovery <em>starts here.</em></h2>
           <p>Pick a subject, follow a question, and see where it takes you.</p>
-          <a className="button-primary" href="#visual-learning">Start exploring <ArrowRight size={17} /></a>
+          <Link className="button-primary" href="/mathematics">Start exploring <ArrowRight size={17} /></Link>
         </Reveal>
       </section>
       <Footer />

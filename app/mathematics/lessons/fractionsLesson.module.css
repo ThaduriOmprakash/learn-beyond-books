@@ -1,0 +1,527 @@
+.lessonPage {
+  --lesson-ink: #2b302a;
+  --lesson-muted: #6d7369;
+  --lesson-sage: #67816a;
+  --lesson-sage-dark: #506b54;
+  --lesson-line: #dcd9cb;
+  --lesson-paper: #fbfaf4;
+  --lesson-white: #fffdf7;
+  --lesson-yellow: #faf2d7;
+  --lesson-blue: #eaf1f2;
+  --lesson-orange: #f8ece2;
+  min-height: 100vh;
+  overflow: clip;
+  background-color: #f5f3e9;
+  background-image: radial-gradient(#87907830 .8px, transparent .8px);
+  background-size: 21px 21px;
+  color: var(--lesson-ink);
+}
+
+.lessonHeader {
+  display: flex;
+  width: min(1200px, calc(100% - 72px));
+  min-height: 78px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 0 auto;
+  border-bottom: 1px solid var(--lesson-line);
+}
+
+.lessonBrand {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+  color: var(--lesson-ink);
+}
+
+.brandIcon {
+  display: grid;
+  width: 35px;
+  height: 35px;
+  place-items: center;
+  border: 1px solid #bac5b4;
+  border-radius: 10px 8px 11px 8px;
+  background: #e5ecdf;
+  color: var(--lesson-sage);
+}
+
+.lessonBrand > span:last-child { display: grid; gap: 3px; }
+.lessonBrand strong { font: 800 13px/1.1 Manrope, sans-serif; letter-spacing: -.3px; }
+.lessonBrand small { color: #777c70; font-size: 9px; }
+
+.lessonHeaderLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px 20px;
+}
+
+.lessonHeaderLinks a,
+.lessonFooter a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #5f665d;
+  font-size: 11px;
+  font-weight: 700;
+  transition: color .2s ease;
+}
+
+.lessonHeaderLinks a:hover,
+.lessonFooter a:hover { color: var(--lesson-sage-dark); }
+
+.lessonMain {
+  width: min(1120px, calc(100% - 72px));
+  margin: 0 auto;
+}
+
+.lessonSection { scroll-margin-top: 170px; }
+
+.lessonIntro {
+  display: grid;
+  min-height: 480px;
+  grid-template-columns: 1fr .9fr;
+  align-items: center;
+  gap: 56px;
+  padding: 55px 0 62px;
+}
+
+.introCopy { max-width: 610px; }
+.eyebrow, .smallLabel, .visualLabel, .cardKicker {
+  color: #71836d;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+
+.introCopy h1 {
+  max-width: 650px;
+  margin: 16px 0;
+  font: 500 clamp(47px, 6vw, 72px)/1 Georgia, "Times New Roman", serif;
+  letter-spacing: -2.7px;
+}
+
+.introCopy h1 em, .sectionHeading h2 em { color: var(--lesson-sage); font-weight: 500; }
+.introSubtitle { margin: 0; color: #4c5349; font: italic 21px/1.45 Georgia, serif; }
+.introStory { max-width: 510px; margin: 20px 0 0; color: var(--lesson-muted); font-size: 14px; line-height: 1.8; }
+.introActions { display: flex; flex-wrap: wrap; align-items: center; gap: 17px; margin-top: 27px; }
+
+.primaryButton, .secondaryButton {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 16px;
+  border: 1px solid var(--lesson-sage);
+  border-radius: 7px 10px 7px 8px;
+  background: var(--lesson-sage);
+  color: #fff;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 800;
+  transition: transform .2s ease, background .2s ease, border-color .2s ease;
+}
+
+.primaryButton:hover, .secondaryButton:hover {
+  transform: translateY(-2px);
+  border-color: var(--lesson-sage-dark);
+  background: var(--lesson-sage-dark);
+}
+
+.secondaryButton {
+  border-color: #aab8a5;
+  background: #fffdf7;
+  color: #526b55;
+}
+
+.secondaryButton:hover { background: #e9efe5; color: #3e5942; }
+
+.secondaryLink {
+  color: #5f765f;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: #b6c4b1;
+  text-underline-offset: 4px;
+}
+
+.introVisualCard, .diagramCard, .definitionCard, .visualExplorer, .equivalentCard,
+.equivalentActivity, .quizCard, .practiceComplete {
+  border: 1px solid var(--lesson-line);
+  border-radius: 18px 22px 18px 20px;
+  background: var(--lesson-white);
+}
+
+.introVisualCard {
+  display: grid;
+  min-height: 360px;
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 25px;
+  border-color: #d8d1b4;
+  background-color: var(--lesson-yellow);
+  background-image: radial-gradient(#a69c7328 .75px, transparent .75px);
+  background-size: 17px 17px;
+  transform: rotate(1deg);
+}
+
+.visualLabel { color: #7d765d; font-size: 8px; }
+.pizzaVisual { width: min(100%, 210px); }
+.introFraction { display: grid; justify-items: center; gap: 4px; }
+.introFraction strong { font: 700 30px Georgia, serif; color: #4f6852; }
+.introFraction span { color: var(--lesson-muted); font-size: 11px; }
+
+.lessonNavigator {
+  position: sticky;
+  z-index: 15;
+  top: 0;
+  margin: 0 -18px 56px;
+  padding: 12px 18px 10px;
+  border: 1px solid #dedbcf;
+  border-radius: 0 0 13px 13px;
+  background: rgba(251, 250, 244, .96);
+  box-shadow: 0 6px 18px rgba(48, 52, 43, .06);
+  backdrop-filter: blur(12px);
+}
+
+.lessonNavigatorTop { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.currentSection { display: grid; gap: 3px; margin: 0; }
+.currentSection span { color: #7b806f; font-size: 8px; font-weight: 800; letter-spacing: 1px; }
+.currentSection strong { font: 600 15px Georgia, serif; }
+.sectionStepButtons { display: flex; gap: 8px; }
+
+.stepButton {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 4px;
+  padding: 0 9px;
+  border: 1px solid #d5d9cd;
+  border-radius: 7px;
+  background: var(--lesson-white);
+  color: #536653;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 800;
+  transition: background .2s ease, border-color .2s ease;
+}
+
+.stepButton:hover:not(:disabled) { border-color: #aab8a5; background: #eef2e9; }
+.stepButton:disabled { cursor: not-allowed; opacity: .48; }
+
+.sectionLinks {
+  display: flex;
+  gap: 6px;
+  margin-top: 9px;
+  overflow-x: auto;
+  padding: 3px 1px 5px;
+  scrollbar-color: #b7c1af transparent;
+  scrollbar-width: thin;
+}
+
+.sectionLinks button {
+  display: inline-flex;
+  min-height: 32px;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  border-radius: 6px 8px 6px 7px;
+  background: transparent;
+  color: #626b60;
+  cursor: pointer;
+  font-size: 9px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.sectionLinks button span { color: #929687; font-size: 8px; }
+.sectionLinks .sectionLinkActive { border-color: #c8d2c2; background: #e9efe5; color: #3f6245; }
+.sectionLinks .sectionLinkActive span { color: #55725a; }
+
+.sectionHeading { max-width: 720px; margin-bottom: 27px; }
+.sectionHeading h2 { margin: 12px 0 10px; font: 500 clamp(34px, 4vw, 49px)/1.08 Georgia, "Times New Roman", serif; letter-spacing: -1.5px; }
+.sectionHeading > p { margin: 0; color: var(--lesson-muted); font-size: 13px; line-height: 1.75; }
+.lessonSection + .lessonSection { padding-top: 45px; }
+
+.meaningGrid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 20px; }
+.definitionCard, .diagramCard { padding: 25px; }
+.definitionCard { background-color: #fffdf7; }
+.cardKicker { margin: 0 0 11px; color: #b17c4d; }
+.definitionLead { margin: 0; color: var(--lesson-muted); font-size: 13px; line-height: 1.7; }
+.fractionParts { display: inline-grid; justify-items: center; gap: 2px; margin: 20px 0 16px; }
+
+.fractionTerm {
+  min-width: 70px;
+  min-height: 47px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--lesson-ink);
+  cursor: pointer;
+  font: 700 35px/1 Georgia, serif;
+  transition: border-color .2s ease, background .2s ease, color .2s ease;
+}
+
+.fractionTerm.termActive { border-color: #d5c57e; background: #fff4ce; color: #725d2f; }
+.fractionRule { width: 57px; height: 2px; background: #586d59; }
+.partExplanation { max-width: 350px; padding: 12px 14px; border-left: 3px solid #78947a; background: #eff2e9; }
+.partExplanation strong { color: #506d54; font: 700 16px Georgia, serif; }
+.partExplanation p { margin: 5px 0 0; color: #596356; font-size: 11px; line-height: 1.6; }
+.fractionRuleNote { margin: 13px 0 0; color: #858574; font-size: 10px; line-height: 1.6; }
+.diagramCard { display: grid; align-content: center; justify-items: center; gap: 12px; background-color: var(--lesson-blue); }
+.diagramCard .visualLabel { justify-self: start; }
+.meaningVisual { width: min(100%, 215px); }
+.diagramCaption { max-width: 420px; margin: 0; color: var(--lesson-muted); font-size: 11px; line-height: 1.65; text-align: center; }
+
+.visualExplorer { padding: 23px; background: #fffdf7; }
+.visualControls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.controlGroup, .shapeControls { display: flex; flex-wrap: wrap; gap: 6px; }
+.controlGroup button, .shapeControls button {
+  min-width: 48px;
+  min-height: 36px;
+  padding: 0 11px;
+  border: 1px solid #dedbcf;
+  border-radius: 7px;
+  background: #fff;
+  color: #5f665a;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.controlGroup button:hover, .shapeControls button:hover { border-color: #aab8a5; }
+.controlGroup .choiceActive, .shapeControls .shapeActive { border-color: #6d896f; background: #6d896f; color: #fff; }
+.visualDisplay { display: grid; min-height: 210px; grid-template-columns: minmax(140px, .7fr) 1.3fr; align-items: center; gap: 18px; margin-top: 20px; padding: 16px; border-radius: 12px; background: #f1f3eb; }
+.selectedFraction { display: grid; justify-items: start; gap: 7px; }
+.selectedFraction strong { color: #4f6c54; font: 700 40px/1 Georgia, serif; }
+.selectedFraction p { margin: 0; color: var(--lesson-muted); font-size: 11px; line-height: 1.6; }
+.explorerDiagram { min-height: 170px; }
+.equalPartsNote { display: flex; align-items: flex-start; gap: 11px; margin-top: 16px; padding: 12px 14px; border: 1px solid #e6dcb9; border-radius: 8px; background: #fff7dc; }
+.equalPartsNote > span { display: grid; width: 21px; height: 21px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: #dfc876; color: #594c27; font: 800 12px Georgia, serif; }
+.equalPartsNote p { margin: 0; color: #665e45; font-size: 11px; line-height: 1.6; }
+.equalPartsNote strong { color: #554b32; }
+
+.typeGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.typeCard { display: flex; min-width: 0; min-height: 340px; flex-direction: column; align-items: flex-start; padding: 20px; border: 1px solid var(--lesson-line); border-radius: 14px 18px 14px 16px; background: var(--lesson-white); }
+.typeCard:nth-child(2) { border-color: #e5d7c7; background: var(--lesson-orange); }
+.typeCard:nth-child(3) { border-color: #d7daca; background: #eff2e9; }
+.typeNumber { color: #9c9b88; font-size: 8px; font-weight: 800; letter-spacing: 1px; }
+.typeCard h3 { margin: 9px 0 7px; font: 600 20px Georgia, serif; }
+.typeCard > p { margin: 0; color: var(--lesson-muted); font-size: 11px; line-height: 1.65; }
+.typeFraction { margin: 16px 0 5px; color: #4f6c54; font: 700 27px Georgia, serif; }
+.typeCard > .fractionVisual { min-height: 93px; margin-top: auto; }
+.mixedValue { display: flex; align-items: center; gap: 8px; margin-top: 20px; color: #58725b; }
+.mixedValue > strong { font: 700 31px Georgia, serif; }
+.mixedValue > span:not(.mixedPlus), .mixedValue div span { color: #777c70; font-size: 9px; }
+.mixedValue div { display: grid; justify-items: center; gap: 3px; }
+.mixedValue div strong { font: 700 23px Georgia, serif; }
+.mixedPlus { color: #b88155; font: 700 20px Georgia, serif; }
+.typeCard .mixedEquation { margin-top: auto; padding-top: 18px; color: #526b55; font: italic 16px Georgia, serif; }
+
+.equivalentCard { display: grid; max-width: 800px; gap: 13px; margin: 0 auto 20px; padding: 23px; background-color: var(--lesson-blue); }
+.equivalentRow { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: center; gap: 14px; }
+.equivalentRow > strong { color: #4f6c54; font: 700 19px Georgia, serif; }
+.equivalentRow .fractionVisual { min-height: 34px; }
+.equivalentRow .fractionBar { max-width: 430px; height: 24px; }
+.equivalentEquation { margin: 2px 0 0; color: #4f6c54; font: 700 22px Georgia, serif; text-align: center; }
+.equivalentCard .diagramCaption { justify-self: center; }
+.equivalentActivity { padding: 22px; background: #fffdf7; }
+.equivalentActivity h3 { margin: 8px 0; font: 600 21px Georgia, serif; }
+.equivalentActivity > div:first-child > p { margin: 0; color: var(--lesson-muted); font-size: 11px; line-height: 1.65; }
+.equivalentChoices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin: 18px 0 0; padding: 0; border: 0; }
+.equivalentChoice { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 7px; padding: 11px; border: 1px solid #dfded3; border-radius: 9px; background: #fff; cursor: pointer; }
+.equivalentChoice:has(input:checked) { border-color: #8fa28a; background: #f0f3eb; }
+.equivalentChoice input { accent-color: var(--lesson-sage); }
+.equivalentChoice > span { color: #4f6c54; font: 700 16px Georgia, serif; }
+.equivalentChoice .fractionVisual { grid-column: 1 / -1; min-height: 48px; }
+.equivalentChoice .fractionBar { height: 19px; }
+.equivalentFeedback { margin: 15px 0 0; color: #536f56; font-size: 12px; font-weight: 700; }
+.activityActions { display: flex; justify-content: flex-end; margin-top: 15px; }
+
+.exampleList { display: grid; gap: 13px; }
+.exampleCard { display: grid; grid-template-columns: 36px minmax(0, 1fr) minmax(150px, .46fr); align-items: center; gap: 15px; padding: 18px; border: 1px solid #dedbcf; border-radius: 12px 15px 12px 14px; background: var(--lesson-white); }
+.exampleIndex { display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid #d9c77f; border-radius: 50%; background: #fff6d8; color: #746438; font-size: 9px; font-weight: 800; }
+.exampleContent h3 { margin: 0 0 9px; font: 600 16px/1.4 Georgia, serif; }
+.exampleContent ol { display: grid; gap: 5px; margin: 0; padding-left: 17px; color: var(--lesson-muted); font-size: 10px; line-height: 1.6; }
+.exampleAnswer { display: flex; align-items: flex-start; gap: 7px; margin: 12px 0 0; color: #4f6c54; font-size: 11px; font-weight: 800; line-height: 1.5; }
+.exampleAnswer svg { flex: 0 0 auto; margin-top: 1px; }
+.exampleVisual { min-height: 80px; padding: 10px; border-radius: 8px; background: #eff2e9; }
+.exampleVisual .fractionBar { height: 23px; }
+
+.quizCard { max-width: 840px; margin: 0 auto; padding: 24px; background: var(--lesson-white); }
+.quizHeading { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.quizHint { color: #858a7c; font-size: 10px; }
+.quizQuestion { max-width: 700px; margin: 14px 0; font: 600 21px/1.45 Georgia, serif; }
+.quizVisual { min-height: 78px; margin: 7px 0 14px; padding: 9px; border-radius: 8px; background: #eff2e9; }
+.quizVisual .fractionBar { max-width: 360px; height: 26px; }
+.answerOptions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 0; padding: 0; border: 0; }
+.answerOption { display: flex; min-height: 45px; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid #deded4; border-radius: 8px 10px 8px 9px; background: #fff; color: #4d554c; cursor: pointer; font-size: 11px; line-height: 1.5; transition: background .2s ease, border-color .2s ease; }
+.answerOption:hover { border-color: #aebaa7; background: #fafbf7; }
+.answerOption input { width: 15px; height: 15px; flex: 0 0 auto; accent-color: var(--lesson-sage); }
+.answerSelected { border-color: #8ca187; background: #f0f4eb; }
+.answerCorrect { border-color: #81a185; background: #e9f2e7; color: #3d6745; }
+.answerIncorrect { border-color: #d2987c; background: #fbede5; color: #7b4934; }
+.optionResult { margin-left: auto; color: #526e55; font-size: 8px; font-weight: 800; }
+.formMessage { margin: 12px 0 0; color: #925a39; font-size: 11px; }
+.answerFeedback { margin-top: 15px; padding: 13px 15px; border-left: 3px solid #7d9a7f; background: #eff3ea; color: #49624c; }
+.feedbackTryAgain { border-left-color: #d18a61; background: #fbf0e8; color: #754c38; }
+.answerFeedback strong { font: 700 15px Georgia, serif; }
+.answerFeedback p { margin: 5px 0 0; font-size: 11px; line-height: 1.65; }
+.quizActions { display: flex; justify-content: flex-end; margin-top: 17px; }
+.practiceComplete { display: grid; justify-items: center; max-width: 650px; margin: 0 auto; padding: 30px; background: #eff3ea; text-align: center; }
+.completionMark { display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid #9db19a; border-radius: 50%; background: #fffdf7; color: #547357; font-size: 21px; }
+.practiceComplete .smallLabel { margin: 15px 0 0; }
+.practiceComplete h3 { margin: 8px 0; font: 600 24px Georgia, serif; }
+.practiceComplete > p:not(.smallLabel) { max-width: 440px; margin: 0; color: var(--lesson-muted); font-size: 12px; line-height: 1.7; }
+.practiceComplete .scoreNote { margin-top: 9px !important; color: #8b8b7c !important; font-size: 10px !important; }
+.practiceComplete .secondaryButton { margin-top: 17px; }
+
+.summaryGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
+.summaryGrid article { min-height: 120px; padding: 16px; border: 1px solid var(--lesson-line); border-radius: 10px 13px 10px 12px; background: var(--lesson-white); }
+.summaryGrid article:nth-child(3n + 2) { background: #eff2e9; }
+.summaryGrid article:nth-child(3n) { background: #fff6da; }
+.summaryGrid h3 { margin: 0 0 7px; color: #526d55; font: 600 16px Georgia, serif; }
+.summaryGrid p { margin: 0; color: var(--lesson-muted); font-size: 10px; line-height: 1.65; }
+.lessonComplete { display: grid; grid-template-columns: 45px 1fr auto; align-items: center; gap: 16px; margin-top: 18px; padding: 20px; border: 1px solid #ccd8c6; border-radius: 12px 16px 12px 14px; background: #eaf0e5; }
+.lessonComplete .smallLabel { margin: 0 0 5px; }
+.lessonComplete h3 { margin: 0 0 5px; font: 600 20px Georgia, serif; }
+.lessonComplete p:not(.smallLabel) { margin: 0; color: #62705f; font-size: 10px; line-height: 1.6; }
+.completionLinks { display: grid; justify-items: start; gap: 10px; }
+.completionLinks .primaryButton { min-height: 39px; padding: 0 11px; font-size: 10px; white-space: nowrap; }
+.completionLinks .secondaryLink { font-size: 10px; }
+.lessonFooter { display: flex; width: min(1120px, calc(100% - 72px)); min-height: 90px; align-items: center; justify-content: space-between; gap: 20px; margin: 50px auto 0; border-top: 1px solid var(--lesson-line); }
+.lessonFooter p { margin: 0; color: #777b70; font-size: 10px; line-height: 1.6; }
+
+.fractionVisual { display: flex; width: 100%; min-height: 110px; align-items: center; justify-content: center; }
+.barSet { display: grid; width: min(100%, 300px); gap: 7px; }
+.fractionBar { display: grid; width: 100%; height: 36px; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: 4px; }
+.fractionBar > span { display: block; min-width: 0; border: 1px solid #758a74; border-radius: 4px; transition: background-color .25s ease; }
+.partFilled { background: #7e9b80; }
+.partEmpty { background: #fffdf7; }
+.circleVisual { display: block; width: min(100%, 185px); height: auto; overflow: visible; }
+.circleFilled { fill: #7e9b80; stroke: #fffdf7; stroke-width: 2; }
+.circleEmpty { fill: #fffdf7; stroke: #758a74; stroke-width: 2; }
+.circleOutline { fill: none; stroke: #566d58; stroke-width: 2; pointer-events: none; }
+.numberLineVisual { display: block; width: min(100%, 380px); height: auto; overflow: visible; }
+.numberLineBase, .numberLineFilled, .numberLineTick { fill: none; stroke-linecap: round; }
+.numberLineBase { stroke: #b3b8a9; stroke-width: 4; }
+.numberLineFilled { stroke: #7e9b80; stroke-width: 5; }
+.numberLineTick { stroke: #657461; stroke-width: 2; }
+.numberLinePoint { fill: #d18b62; stroke: #fffdf7; stroke-width: 2; }
+.numberLineLabel { fill: #687064; font-family: "DM Sans", sans-serif; font-size: 11px; font-weight: 700; }
+.screenReaderOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+
+.lessonPage a:focus-visible,
+.lessonPage button:focus-visible,
+.lessonPage input:focus-visible {
+  outline: 3px solid #c18256;
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .lessonIntro { grid-template-columns: 1fr .85fr; gap: 28px; }
+  .typeGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .typeCard:last-child { grid-column: 1 / -1; }
+  .exampleCard { grid-template-columns: 36px minmax(0, 1fr); }
+  .exampleVisual { grid-column: 2; }
+  .lessonComplete { grid-template-columns: 45px 1fr; }
+  .completionLinks { grid-column: 2; }
+}
+
+@media (max-width: 680px) {
+  .lessonHeader, .lessonMain, .lessonFooter { width: calc(100% - 36px); }
+  .lessonHeader { min-height: 70px; align-items: flex-start; flex-direction: column; justify-content: center; gap: 10px; padding: 12px 0; }
+  .lessonHeaderLinks { justify-content: flex-start; gap: 8px 14px; }
+  .lessonHeaderLinks a { font-size: 9px; }
+  .lessonHeaderLinks a:first-child { display: none; }
+  .lessonIntro { min-height: 0; grid-template-columns: 1fr; gap: 28px; padding: 44px 0 38px; }
+  .introCopy h1 { font-size: clamp(43px, 11vw, 58px); letter-spacing: -2px; }
+  .introSubtitle { font-size: 18px; }
+  .introStory { font-size: 12px; }
+  .introVisualCard { min-height: 285px; padding: 20px; }
+  .lessonNavigator { margin: 0 -9px 42px; padding: 10px 9px 8px; }
+  .lessonNavigatorTop { align-items: flex-start; }
+  .currentSection strong { max-width: 155px; font-size: 13px; }
+  .sectionStepButtons { gap: 5px; }
+  .stepButton { min-height: 32px; padding: 0 6px; font-size: 9px; }
+  .sectionLinks { gap: 3px; margin-top: 6px; }
+  .sectionLinks button { min-height: 29px; padding: 0 7px; font-size: 8px; }
+  .lessonSection { scroll-margin-top: 160px; }
+  .lessonSection + .lessonSection { padding-top: 34px; }
+  .sectionHeading { margin-bottom: 19px; }
+  .sectionHeading h2 { font-size: clamp(31px, 8.5vw, 42px); letter-spacing: -1px; }
+  .sectionHeading > p { font-size: 11px; }
+  .meaningGrid { grid-template-columns: 1fr; gap: 12px; }
+  .definitionCard, .diagramCard { padding: 19px; }
+  .visualExplorer { padding: 15px; }
+  .visualControls { align-items: flex-start; flex-direction: column; }
+  .controlGroup { display: grid; width: 100%; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .controlGroup button { min-width: 0; padding: 0 5px; }
+  .shapeControls { width: 100%; }
+  .shapeControls button { flex: 1; padding: 0 7px; font-size: 10px; }
+  .visualDisplay { min-height: 0; grid-template-columns: 1fr; gap: 10px; padding: 13px; }
+  .selectedFraction { grid-template-columns: auto 1fr; align-items: baseline; gap: 7px 11px; }
+  .selectedFraction .visualLabel { grid-column: 1 / -1; }
+  .selectedFraction strong { font-size: 34px; }
+  .selectedFraction p { align-self: center; }
+  .explorerDiagram { min-height: 125px; }
+  .typeGrid { grid-template-columns: 1fr; gap: 11px; }
+  .typeCard, .typeCard:last-child { min-height: 280px; grid-column: auto; }
+  .typeCard > .fractionVisual { min-height: 78px; }
+  .equivalentCard { gap: 9px; padding: 16px 12px; }
+  .equivalentRow { grid-template-columns: 48px minmax(0, 1fr); gap: 8px; }
+  .equivalentRow > strong { font-size: 16px; }
+  .equivalentRow .fractionBar { height: 21px; }
+  .equivalentChoices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .equivalentChoice { padding: 8px; }
+  .equivalentActivity { padding: 17px; }
+  .exampleCard { grid-template-columns: 28px minmax(0, 1fr); gap: 10px; padding: 14px; }
+  .exampleIndex { width: 26px; height: 26px; }
+  .exampleContent h3 { font-size: 14px; }
+  .exampleContent ol { font-size: 9px; }
+  .exampleVisual { grid-column: 2; min-height: 70px; }
+  .quizCard { padding: 17px; }
+  .quizQuestion { font-size: 17px; }
+  .answerOptions { grid-template-columns: 1fr; }
+  .answerOption { min-height: 42px; }
+  .summaryGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .summaryGrid article { min-height: 135px; padding: 12px; }
+  .summaryGrid h3 { font-size: 14px; }
+  .summaryGrid p { font-size: 9px; }
+  .lessonComplete { grid-template-columns: 36px 1fr; gap: 11px; padding: 15px; }
+  .lessonComplete .completionMark { width: 36px; height: 36px; font-size: 18px; }
+  .lessonComplete h3 { font-size: 17px; }
+  .completionLinks { grid-column: 1 / -1; }
+  .completionLinks .primaryButton { white-space: normal; }
+  .lessonFooter { align-items: flex-start; flex-direction: column; justify-content: center; gap: 9px; padding: 18px 0; }
+}
+
+@media (max-width: 390px) {
+  .lessonHeader, .lessonMain, .lessonFooter { width: calc(100% - 28px); }
+  .sectionStepButtons { gap: 3px; }
+  .stepButton { padding: 0 4px; }
+  .currentSection strong { max-width: 125px; font-size: 12px; }
+  .summaryGrid { grid-template-columns: 1fr; }
+  .summaryGrid article { min-height: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lessonPage *,
+  .lessonPage *::before,
+  .lessonPage *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
