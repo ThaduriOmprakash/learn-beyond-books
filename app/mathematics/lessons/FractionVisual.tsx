@@ -80,6 +80,9 @@ function FractionNumberLine({ numerator, denominator }: Pick<FractionVisualProps
         return <path d={`M${x} 30v16`} className={styles.numberLineTick} key={index} />;
       })}
       <circle cx={point} cy="38" r="7" className={styles.numberLinePoint} />
+      <text x={point} y="19" textAnchor="middle" className={styles.numberLineFractionLabel}>
+        {numerator}/{denominator}
+      </text>
       <text x={start} y="72" textAnchor="middle" className={styles.numberLineLabel}>0</text>
       <text x={end} y="72" textAnchor="middle" className={styles.numberLineLabel}>1</text>
     </svg>

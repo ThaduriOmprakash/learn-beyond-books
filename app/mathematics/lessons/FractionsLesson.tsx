@@ -17,6 +17,121 @@ import styles from "./fractionsLesson.module.css";
 type VisualShape = "bar" | "circle" | "number-line";
 type FractionPart = "numerator" | "denominator";
 
+type FractionComparison = {
+  id: string;
+  title: string;
+  left: { label: string; numerator: number; denominator: number };
+  right: { label: string; numerator: number; denominator: number };
+  relation: string;
+  steps: string[];
+};
+
+const FRACTION_COMPARISONS: FractionComparison[] = [
+  {
+    id: "same-denominator",
+    title: "Same denominator",
+    left: { label: "3/8", numerator: 3, denominator: 8 },
+    right: { label: "5/8", numerator: 5, denominator: 8 },
+    relation: "3/8 < 5/8",
+    steps: [
+      "Both fractions are divided into eighths.",
+      "Compare the numerators: 3 is less than 5.",
+      "So 3/8 is less than 5/8.",
+    ],
+  },
+  {
+    id: "different-denominators",
+    title: "Different denominators",
+    left: { label: "2/3", numerator: 2, denominator: 3 },
+    right: { label: "3/4", numerator: 3, denominator: 4 },
+    relation: "2/3 < 3/4",
+    steps: [
+      "Rename both fractions in twelfths: 2/3 = 8/12 and 3/4 = 9/12.",
+      "Compare the numerators: 8 is less than 9.",
+      "So 2/3 is less than 3/4.",
+    ],
+  },
+  {
+    id: "equal-fractions",
+    title: "Equal fractions",
+    left: { label: "1/2", numerator: 1, denominator: 2 },
+    right: { label: "2/4", numerator: 2, denominator: 4 },
+    relation: "1/2 = 2/4",
+    steps: [
+      "The number lines place both fractions at the same point.",
+      "Two fourths cover the same amount as one half.",
+      "So 1/2 and 2/4 are equal.",
+    ],
+  },
+];
+
+const FRACTION_OPERATIONS = [
+  {
+    id: "addition",
+    sign: "+",
+    title: "Addition",
+    story: "Share a chocolate bar: add one half and one quarter.",
+    equation: "1/2 + 1/4 = 3/4",
+    steps: [
+      "Make the denominators the same: 1/2 = 2/4.",
+      "Add the numerators and keep the denominator: 2/4 + 1/4 = 3/4.",
+    ],
+    visuals: [
+      { label: "1/2 = 2/4", numerator: 2, denominator: 4 },
+      { label: "+ 1/4", numerator: 1, denominator: 4 },
+      { label: "= 3/4", numerator: 3, denominator: 4 },
+    ],
+  },
+  {
+    id: "subtraction",
+    sign: "−",
+    title: "Subtraction",
+    story: "A pizza has three quarters left. One quarter is eaten.",
+    equation: "3/4 − 1/4 = 2/4 = 1/2",
+    steps: [
+      "The denominators already match, so the parts are the same size.",
+      "Subtract the numerators: 3 − 1 = 2. Keep the denominator 4.",
+      "2/4 is equivalent to 1/2.",
+    ],
+    visuals: [
+      { label: "3/4", numerator: 3, denominator: 4 },
+      { label: "− 1/4", numerator: 1, denominator: 4 },
+      { label: "= 2/4", numerator: 2, denominator: 4 },
+    ],
+  },
+  {
+    id: "multiplication",
+    sign: "×",
+    title: "Multiplication",
+    story: "Find two thirds of three quarters of a chocolate bar.",
+    equation: "2/3 × 3/4 = 6/12 = 1/2",
+    steps: [
+      "Multiply the numerators: 2 × 3 = 6.",
+      "Multiply the denominators: 3 × 4 = 12.",
+      "Simplify 6/12 to 1/2.",
+    ],
+    visuals: [
+      { label: "6/12 = 1/2", numerator: 6, denominator: 12 },
+    ],
+  },
+  {
+    id: "division",
+    sign: "÷",
+    title: "Division",
+    story: "How many quarter-size pizza pieces fit into one half?",
+    equation: "1/2 ÷ 1/4 = 2",
+    steps: [
+      "Division asks how many groups of 1/4 fit into 1/2.",
+      "Rename 1/2 as 2/4.",
+      "There are two one-fourth pieces in two-fourths, so the answer is 2.",
+    ],
+    visuals: [
+      { label: "1/2 = 2/4", numerator: 2, denominator: 4 },
+      { label: "1/4 per piece", numerator: 1, denominator: 4 },
+    ],
+  },
+];
+
 function isCorrectEquivalentSelection(selected: string[]) {
   return (
     selected.length === CORRECT_EQUIVALENT_FRACTIONS.length &&
@@ -24,11 +139,18 @@ function isCorrectEquivalentSelection(selected: string[]) {
   );
 }
 
-export function FractionsLesson() {
+export function FractionsLesson({
+  videoSrc,
+  captionsSrc,
+}: {
+  videoSrc?: string;
+  captionsSrc?: string;
+} = {}) {
   const [activeSection, setActiveSection] = useState(FRACTIONS_LESSON_SECTIONS[0].id);
   const [focusedPart, setFocusedPart] = useState<FractionPart>("numerator");
   const [visualExampleIndex, setVisualExampleIndex] = useState(0);
   const [visualShape, setVisualShape] = useState<VisualShape>("bar");
+  const [comparisonIndex, setComparisonIndex] = useState(0);
   const [selectedEquivalent, setSelectedEquivalent] = useState<string[]>([]);
   const [equivalentChecked, setEquivalentChecked] = useState(false);
   const [equivalentMessage, setEquivalentMessage] = useState("");
@@ -36,6 +158,7 @@ export function FractionsLesson() {
   const activeSectionIndex = FRACTIONS_LESSON_SECTIONS.findIndex((section) => section.id === activeSection);
   const currentSectionIndex = activeSectionIndex < 0 ? 0 : activeSectionIndex;
   const currentVisual = FRACTION_VISUAL_EXAMPLES[visualExampleIndex];
+  const currentComparison = FRACTION_COMPARISONS[comparisonIndex];
 
   useEffect(() => {
     const sectionElements = FRACTIONS_LESSON_SECTIONS
@@ -209,13 +332,54 @@ export function FractionsLesson() {
           </nav>
         </div>
 
+        <section className={styles.lessonVideo} aria-labelledby="lesson-video-heading">
+          <div className={styles.videoHeading}>
+            <div>
+              <span className={styles.eyebrow}>WATCH THE LESSON</span>
+              <h2 id="lesson-video-heading">Fractions – Complete Lesson</h2>
+            </div>
+            <span className={styles.captionAvailability}>English captions supported</span>
+          </div>
+          <div className={styles.videoFrame}>
+            <video
+              aria-label="Fractions – Complete Lesson video player"
+              controls
+              playsInline
+              preload="none"
+            >
+              {videoSrc && <source src={videoSrc} type="video/mp4" />}
+              {captionsSrc && (
+                <track
+                  default
+                  kind="captions"
+                  label="English"
+                  src={captionsSrc}
+                  srcLang="en"
+                />
+              )}
+            </video>
+          </div>
+          <nav className={styles.videoChapters} aria-label="Fractions video chapters">
+            {FRACTIONS_LESSON_SECTIONS.map((section, index) => (
+              <button
+                key={section.id}
+                onClick={() => goToSection(section.id)}
+                type="button"
+              >
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                {section.label}
+              </button>
+            ))}
+          </nav>
+        </section>
+
         <section
           aria-labelledby="fraction-meaning-heading"
           className={styles.lessonSection}
           id="what-is-a-fraction"
         >
           <div className={styles.sectionHeading}>
-            <span className={styles.eyebrow}>01 · THE PARTS</span>
+            <span className={styles.eyebrow}>02 · THE PARTS</span>
             <h2 id="fraction-meaning-heading">What is a <em>fraction?</em></h2>
             <p>A fraction represents a part of a whole.</p>
           </div>
@@ -274,7 +438,7 @@ export function FractionsLesson() {
           id="fractions-visually"
         >
           <div className={styles.sectionHeading}>
-            <span className={styles.eyebrow}>02 · SEE THE AMOUNT</span>
+            <span className={styles.eyebrow}>03 · SEE THE AMOUNT</span>
             <h2 id="visual-fractions-heading">Fractions are easier to <em>see.</em></h2>
             <p>Choose a fraction and a picture. Each marked part is the same size as every other part.</p>
           </div>
@@ -338,7 +502,7 @@ export function FractionsLesson() {
           id="types-of-fractions"
         >
           <div className={styles.sectionHeading}>
-            <span className={styles.eyebrow}>03 · THREE WAYS TO WRITE THEM</span>
+            <span className={styles.eyebrow}>04 · THREE WAYS TO WRITE THEM</span>
             <h2 id="fraction-types-heading">Types of <em>fractions.</em></h2>
             <p>A fraction can describe less than one whole, one or more wholes, or a whole number together with a fraction.</p>
           </div>
@@ -385,7 +549,7 @@ export function FractionsLesson() {
           id="equivalent-fractions"
         >
           <div className={styles.sectionHeading}>
-            <span className={styles.eyebrow}>04 · SAME AMOUNT, DIFFERENT PARTS</span>
+            <span className={styles.eyebrow}>05 · SAME AMOUNT, DIFFERENT PARTS</span>
             <h2 id="equivalent-heading">Equivalent fractions show the <em>same value.</em></h2>
             <p>One half can be split into smaller equal parts without changing how much of the whole is shaded.</p>
           </div>
@@ -454,12 +618,108 @@ export function FractionsLesson() {
         </section>
 
         <section
+          aria-labelledby="comparing-fractions-heading"
+          className={styles.lessonSection}
+          id="comparing-fractions"
+        >
+          <div className={styles.sectionHeading}>
+            <span className={styles.eyebrow}>06 · WHICH AMOUNT IS GREATER?</span>
+            <h2 id="comparing-fractions-heading">Comparing <em>fractions.</em></h2>
+            <p>
+              Use equal-sized parts, equivalent fractions and number lines to decide
+              which fraction is greater, less than or equal to another.
+            </p>
+          </div>
+          <div className={styles.comparisonExplorer}>
+            <div className={styles.comparisonChoices} role="group" aria-label="Choose a fraction comparison">
+              {FRACTION_COMPARISONS.map((comparison, index) => (
+                <button
+                  aria-pressed={comparisonIndex === index}
+                  className={comparisonIndex === index ? styles.comparisonChoiceActive : ""}
+                  key={comparison.id}
+                  onClick={() => setComparisonIndex(index)}
+                  type="button"
+                >
+                  {comparison.title}
+                </button>
+              ))}
+            </div>
+            <div className={styles.comparisonVisuals} aria-live="polite">
+              {[currentComparison.left, currentComparison.right].map((fraction) => (
+                <article className={styles.comparisonFraction} key={fraction.label}>
+                  <strong>{fraction.label}</strong>
+                  <FractionVisual
+                    className={styles.comparisonNumberLine}
+                    denominator={fraction.denominator}
+                    description={`${fraction.label} marked on a number line from zero to one.`}
+                    numerator={fraction.numerator}
+                    shape="number-line"
+                  />
+                </article>
+              ))}
+              <p className={styles.comparisonRelation}>{currentComparison.relation}</p>
+            </div>
+            <div className={styles.comparisonSteps}>
+              <h3>{currentComparison.title}: think it through</h3>
+              <ol>
+                {currentComparison.steps.map((step) => <li key={step}>{step}</li>)}
+              </ol>
+              <p>Use &gt; for greater than, &lt; for less than, and = for equal to.</p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          aria-labelledby="fraction-operations-heading"
+          className={styles.lessonSection}
+          id="fraction-operations"
+        >
+          <div className={styles.sectionHeading}>
+            <span className={styles.eyebrow}>07 · PUT FRACTIONS TO WORK</span>
+            <h2 id="fraction-operations-heading">Operations with <em>fractions.</em></h2>
+            <p>
+              Follow each step and use the fraction bars to see how parts of a pizza
+              or chocolate bar are combined, taken away, grouped or shared.
+            </p>
+          </div>
+          <div className={styles.operationGrid}>
+            {FRACTION_OPERATIONS.map((operation) => (
+              <article className={styles.operationCard} key={operation.id}>
+                <div className={styles.operationHeading}>
+                  <span aria-hidden="true">{operation.sign}</span>
+                  <div>
+                    <h3>{operation.title}</h3>
+                    <p>{operation.story}</p>
+                  </div>
+                </div>
+                <ol className={styles.operationSteps}>
+                  {operation.steps.map((step) => <li key={step}>{step}</li>)}
+                </ol>
+                <p className={styles.operationEquation}>{operation.equation}</p>
+                <div className={styles.operationVisuals}>
+                  {operation.visuals.map((visual) => (
+                    <div className={styles.operationVisualItem} key={visual.label}>
+                      <span>{visual.label}</span>
+                      <FractionVisual
+                        description={`${visual.label} shown as equal parts of a fraction bar.`}
+                        denominator={visual.denominator}
+                        numerator={visual.numerator}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section
           aria-labelledby="worked-examples-heading"
           className={styles.lessonSection}
           id="worked-examples"
         >
           <div className={styles.sectionHeading}>
-            <span className={styles.eyebrow}>05 · THINK IT THROUGH</span>
+            <span className={styles.eyebrow}>08 · THINK IT THROUGH</span>
             <h2 id="worked-examples-heading">Let&apos;s work through <em>some examples.</em></h2>
             <p>Look at what each number counts, and let the picture help you reason it out.</p>
           </div>
@@ -493,9 +753,9 @@ export function FractionsLesson() {
           id="fraction-practice"
         >
           <div className={styles.sectionHeading}>
-            <span className={styles.eyebrow}>06 · YOUR PRACTICE</span>
+            <span className={styles.eyebrow}>09 · YOUR PRACTICE</span>
             <h2 id="practice-heading">Ready to <em>try?</em></h2>
-            <p>Answer 10 short questions. Check each answer to see feedback and an explanation.</p>
+            <p>Answer short questions about fraction models, types, comparisons and operations. Check each answer to see feedback and an explanation.</p>
           </div>
           <FractionsPractice />
         </section>
@@ -506,7 +766,7 @@ export function FractionsLesson() {
           id="lesson-summary"
         >
           <div className={styles.sectionHeading}>
-            <span className={styles.eyebrow}>07 · KEEP THE IDEA</span>
+            <span className={styles.eyebrow}>10 · KEEP THE IDEA</span>
             <h2 id="summary-heading">A little <em>revision.</em></h2>
             <p>Here are the ideas to carry with you.</p>
           </div>
@@ -517,6 +777,8 @@ export function FractionsLesson() {
             <article><h3>Proper and improper</h3><p>A proper fraction is less than one. An improper fraction has a numerator at least as large as its denominator.</p></article>
             <article><h3>Mixed number</h3><p>A whole number and a proper fraction written together, such as 1 1/4.</p></article>
             <article><h3>Equivalent fractions</h3><p>Different fraction names for the same amount, such as 1/2, 2/4 and 3/6.</p></article>
+            <article><h3>Compare</h3><p>Compare like-sized parts, or rename fractions with a common denominator. Use &gt;, &lt; or =.</p></article>
+            <article><h3>Operations</h3><p>Add and subtract like parts, multiply numerators and denominators, and ask how many groups fit when dividing.</p></article>
           </div>
           <div className={styles.lessonComplete}>
             <span className={styles.completionMark} aria-hidden="true">✓</span>
